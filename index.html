@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>下一生 NextLife - 人生时间可视化</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+        .icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+            display: block;
+            border-radius: 22px;
+        }
+        h1 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        h2 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: #333;
+        }
+        p, li {
+            color: #555;
+            line-height: 1.7;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .features {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+        }
+        .contact {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+        .contact h2 {
+            color: white;
+        }
+        .contact a {
+            color: white;
+            text-decoration: underline;
+        }
+        .quote {
+            font-style: italic;
+            text-align: center;
+            color: #888;
+            margin: 30px 0;
+            padding: 20px;
+            border-left: 3px solid #667eea;
+            background: #f8f9fa;
+        }
+        .lang-switch {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .lang-switch button {
+            background: none;
+            border: 1px solid #ddd;
+            padding: 8px 16px;
+            margin: 0 5px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .lang-switch button.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        .en { display: none; }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: rgba(255,255,255,0.8);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="lang-switch">
+                <button class="active" onclick="switchLang('zh')">中文</button>
+                <button onclick="switchLang('en')">English</button>
+            </div>
+
+            <img src="appstore.png" alt="NextLife Icon" class="icon">
+
+            <!-- 中文内容 -->
+            <div class="zh">
+                <h1>下一生</h1>
+                <p class="subtitle">人生时间可视化工具</p>
+
+                <div class="section features">
+                    <h2>功能特点</h2>
+                    <ul>
+                        <li><strong>人生进度环</strong> - 一眼看到已度过的时光百分比</li>
+                        <li><strong>人生年历</strong> - 每年一格，彩色方块记录走过的岁月</li>
+                        <li><strong>实时倒计时</strong> - 精确到秒的已过/剩余时间</li>
+                        <li><strong>人生阶段</strong> - 从婴幼到耄耋，看见自己正处于哪个阶段</li>
+                        <li><strong>中英双语</strong> - 支持中文和英文界面</li>
+                    </ul>
+                </div>
+
+                <div class="quote">
+                    "人生很短，别浪费时间过别人的生活。"
+                </div>
+
+                <div class="section">
+                    <h2>隐私政策</h2>
+                    <p>下一生尊重并保护您的隐私。本应用：</p>
+                    <ul>
+                        <li>不收集任何个人信息</li>
+                        <li>不需要网络连接</li>
+                        <li>所有数据仅存储在您的设备本地</li>
+                        <li>不包含任何第三方追踪或分析工具</li>
+                    </ul>
+                </div>
+
+                <div class="section contact">
+                    <h2>联系与支持</h2>
+                    <p>如有问题或建议，请发送邮件至：</p>
+                    <p><a href="mailto:nikefd@gmail.com">nikefd@gmail.com</a></p>
+                </div>
+            </div>
+
+            <!-- English Content -->
+            <div class="en">
+                <h1>NextLife</h1>
+                <p class="subtitle">Life Time Visualizer</p>
+
+                <div class="section features">
+                    <h2>Features</h2>
+                    <ul>
+                        <li><strong>Life Progress Ring</strong> - See your life percentage at a glance</li>
+                        <li><strong>Life Calendar</strong> - One block per year, colorful visualization</li>
+                        <li><strong>Real-time Countdown</strong> - Precise time lived and remaining</li>
+                        <li><strong>Life Stages</strong> - From baby to elderly, see where you are</li>
+                        <li><strong>Bilingual</strong> - Chinese and English support</li>
+                    </ul>
+                </div>
+
+                <div class="quote">
+                    "Life is short. Don't waste it living someone else's life."
+                </div>
+
+                <div class="section">
+                    <h2>Privacy Policy</h2>
+                    <p>NextLife respects and protects your privacy. This app:</p>
+                    <ul>
+                        <li>Does not collect any personal information</li>
+                        <li>Does not require internet connection</li>
+                        <li>All data is stored locally on your device</li>
+                        <li>Contains no third-party tracking or analytics</li>
+                    </ul>
+                </div>
+
+                <div class="section contact">
+                    <h2>Contact & Support</h2>
+                    <p>For questions or feedback, please email:</p>
+                    <p><a href="mailto:nikefd@gmail.com">nikefd@gmail.com</a></p>
+                </div>
+            </div>
+        </div>
+
+        <p class="footer">© 2025 NextLife. All rights reserved.</p>
+    </div>
+
+    <script>
+        function switchLang(lang) {
+            document.querySelectorAll('.zh, .en').forEach(el => el.style.display = 'none');
+            document.querySelector('.' + lang).style.display = 'block';
+            document.querySelectorAll('.lang-switch button').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
